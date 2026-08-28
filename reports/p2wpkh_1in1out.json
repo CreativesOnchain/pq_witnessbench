@@ -1,0 +1,45 @@
+{
+  "cli_args": {
+    "baseline": null,
+    "feerate": 10.0,
+    "inputs": 1,
+    "outputs": 1,
+    "profile": "/mnt/data/Projects/galaxy_bitcoin/profiles/p2wpkh_baseline.json"
+  },
+  "comparison_to_baseline": null,
+  "disclaimer": "EXPERIMENTAL. Not consensus validation. Not a cryptographic implementation. Results are profile-based and assumption-driven. No transaction represented here is claimed to be consensus-valid on Bitcoin.",
+  "generated_at": "2026-08-28T15:02:47.607116+00:00",
+  "harness": "PQ-WitnessBench",
+  "profile_notes": [
+    "64-byte Schnorr sig (BIP 340 x-only key-path spend).",
+    "32-byte x-only pubkey in witness.",
+    "witness_overhead_bytes: 1 (item count) + 1 (sig len) + 1 (pubkey len) + 1 (witness item count) = 4.",
+    "This scheme is VULNERABLE to a sufficiently capable quantum computer via Shor's algorithm on secp256k1."
+  ],
+  "profile_source": "Bitcoin Core transaction serialisation rules (BIP 141, BIP 340).",
+  "result": {
+    "assumptions_are_draft": false,
+    "base_bytes": 96,
+    "block_limit_WU": 4000000,
+    "display_name": "P2WPKH Baseline (Schnorr / current Bitcoin)",
+    "fee_sats": 1210,
+    "feerate_sat_per_vb": 10.0,
+    "inputs": 1,
+    "max_inputs_under_block_limit_4MWU": 15150,
+    "max_inputs_under_relay_limit_400kWU": 1514,
+    "outputs": 1,
+    "per_input_pubkey_bytes": 32,
+    "per_input_sig_bytes": 64,
+    "per_input_witness_bytes": 100,
+    "profile_id": "p2wpkh_baseline",
+    "profile_sha256": "1716967575c151ee79d9c39a4df9290d1f5ac76d8c5936c47b523b627c3c8225",
+    "relay_limit_WU": 400000,
+    "serialized_bytes": 196,
+    "sig_scheme": "Schnorr (secp256k1)",
+    "stripped_bytes": 94,
+    "vbytes": 121,
+    "weight_units": 484,
+    "witness_bytes_total": 100
+  },
+  "version": "0.1.0"
+}

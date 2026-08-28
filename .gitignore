@@ -1,5 +1,6 @@
-# Generated report artifacts — reproducible via `bash examples/run_all.sh`
-reports/
+# Reports are committed so reviewers see them on GitHub without running the tool.
+# Regenerate anytime with: bash examples/run_all.sh
+# (only scratch/ad-hoc runs should be excluded)
 
 # Python
 __pycache__/

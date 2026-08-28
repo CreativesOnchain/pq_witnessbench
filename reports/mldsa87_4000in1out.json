@@ -1,0 +1,53 @@
+{
+  "cli_args": {
+    "baseline": "/mnt/data/Projects/galaxy_bitcoin/profiles/p2wpkh_baseline.json",
+    "feerate": 10.0,
+    "inputs": 4000,
+    "outputs": 1,
+    "profile": "/mnt/data/Projects/galaxy_bitcoin/profiles/mldsa87_observed_payload.json"
+  },
+  "comparison_to_baseline": {
+    "fee_ratio": 28.01,
+    "pubkey_size_ratio": 81.0,
+    "sig_size_ratio": 72.3,
+    "vbytes_ratio": 28.01,
+    "vs_profile": "p2wpkh_baseline",
+    "weight_ratio": 28.01,
+    "witness_size_ratio": 72.31
+  },
+  "disclaimer": "EXPERIMENTAL. Not consensus validation. Not a cryptographic implementation. Results are profile-based and assumption-driven. No transaction represented here is claimed to be consensus-valid on Bitcoin.",
+  "generated_at": "2026-08-28T15:02:47.492354+00:00",
+  "harness": "PQ-WitnessBench",
+  "profile_notes": [
+    "sig_bytes (4627) and pubkey_bytes (2592) are FIPS 204 normative for ML-DSA-87.",
+    "Observed per-input total on KVANTA5: 29,072,055 bytes / 4,000 inputs = ~7,268 bytes/input.",
+    "NIST values: 4627 + 2592 + overhead = ~7,268 bytes/input — consistent with the observed data.",
+    "KVANTA5 is not Bitcoin. This profile models Bitcoin-shaped resource cost for planning purposes only."
+  ],
+  "profile_source": "KVANTA5 block #21798 public data. sig_bytes and pubkey_bytes are NIST FIPS 204 normative.",
+  "result": {
+    "assumptions_are_draft": false,
+    "base_bytes": 164055,
+    "block_limit_WU": 4000000,
+    "display_name": "ML-DSA-87 Observed Payload (KVANTA5 Stress Test)",
+    "fee_sats": 73950550,
+    "feerate_sat_per_vb": 10.0,
+    "inputs": 4000,
+    "max_inputs_under_block_limit_4MWU": 540,
+    "max_inputs_under_relay_limit_400kWU": 54,
+    "outputs": 1,
+    "per_input_pubkey_bytes": 2592,
+    "per_input_sig_bytes": 4627,
+    "per_input_witness_bytes": 7231,
+    "profile_id": "mldsa87_observed_payload",
+    "profile_sha256": "7adf6ca409a64aa1033b8134772fd8f6ae491edb34cc875f0d12010a9c3a10ac",
+    "relay_limit_WU": 400000,
+    "serialized_bytes": 29088055,
+    "sig_scheme": "ML-DSA-87",
+    "stripped_bytes": 164053,
+    "vbytes": 7395055,
+    "weight_units": 29580220,
+    "witness_bytes_total": 28924000
+  },
+  "version": "0.1.0"
+}
