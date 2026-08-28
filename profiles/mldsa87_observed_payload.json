@@ -1,0 +1,42 @@
+{
+  "schema_version": "1",
+  "profile_id": "mldsa87_observed_payload",
+  "display_name": "ML-DSA-87 Observed Payload (KVANTA5 Stress Test)",
+  "description": "Models per-input witness cost derived from the KVANTA5 live-chain stress test at block #21798: a 4,000-input consolidation transaction of 29,072,055 bytes total (~7,268 bytes/input). KVANTA5 is a SHA-256 PoW chain using ML-DSA-87 natively and is NOT Bitcoin. This profile applies those payload observations to Bitcoin-shaped weight/fee accounting. No consensus-validity claim is made.",
+  "source": "KVANTA5 block #21798 public data. sig_bytes and pubkey_bytes are NIST FIPS 204 normative.",
+  "sig_scheme": "ML-DSA-87",
+  "security_level": "NIST Level 5 (~AES-256)",
+  "assumptions_are_draft": false,
+
+  "per_input": {
+    "sig_bytes": 4627,
+    "pubkey_bytes": 2592,
+    "witness_overhead_bytes": 12,
+    "base_input_bytes": 41
+  },
+
+  "per_output": {
+    "scriptpubkey_bytes": 34,
+    "base_output_bytes": 9
+  },
+
+  "tx_overhead": {
+    "version_bytes": 4,
+    "locktime_bytes": 4,
+    "input_count_varint_bytes": 1,
+    "output_count_varint_bytes": 1,
+    "segwit_marker_flag_bytes": 2
+  },
+
+  "weight_model": {
+    "non_witness_weight_factor": 4,
+    "witness_weight_factor": 1
+  },
+
+  "notes": [
+    "sig_bytes (4627) and pubkey_bytes (2592) are FIPS 204 normative for ML-DSA-87.",
+    "Observed per-input total on KVANTA5: 29,072,055 bytes / 4,000 inputs = ~7,268 bytes/input.",
+    "NIST values: 4627 + 2592 + overhead = ~7,268 bytes/input — consistent with the observed data.",
+    "KVANTA5 is not Bitcoin. This profile models Bitcoin-shaped resource cost for planning purposes only."
+  ]
+}

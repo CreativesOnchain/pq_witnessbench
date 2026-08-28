@@ -1,0 +1,43 @@
+{
+  "schema_version": "1",
+  "profile_id": "mldsa65_witness_v3",
+  "display_name": "ML-DSA-65 Witness v3 Draft",
+  "description": "Models assumptions from the ML-DSA-65 Witness v3 BIP draft. Signature and public-key sizes are NIST FIPS 204 normative values. Overhead bytes reflect a P2W-style output with a 34-byte scriptPubKey (OP_3 <32-byte key hash>). No consensus-validity claim is made.",
+  "source": "NIST FIPS 204 (ML-DSA-65 parameter set) + Witness v3 draft assumptions",
+  "sig_scheme": "ML-DSA-65",
+  "security_level": "NIST Level 3 (~AES-192)",
+  "assumptions_are_draft": true,
+
+  "per_input": {
+    "sig_bytes": 3309,
+    "pubkey_bytes": 1952,
+    "witness_overhead_bytes": 12,
+    "base_input_bytes": 41
+  },
+
+  "per_output": {
+    "scriptpubkey_bytes": 34,
+    "base_output_bytes": 9
+  },
+
+  "tx_overhead": {
+    "version_bytes": 4,
+    "locktime_bytes": 4,
+    "input_count_varint_bytes": 1,
+    "output_count_varint_bytes": 1,
+    "segwit_marker_flag_bytes": 2
+  },
+
+  "weight_model": {
+    "non_witness_weight_factor": 4,
+    "witness_weight_factor": 1
+  },
+
+  "notes": [
+    "sig_bytes and pubkey_bytes are FIPS 204 normative for ML-DSA-65.",
+    "witness_overhead_bytes includes witness item count varint and per-item length varints.",
+    "base_input_bytes: 32 (outpoint txid) + 4 (outpoint vout) + 1 (scriptSig len, empty) + 4 (sequence) = 41.",
+    "Output scriptPubKey modeled as OP_3 <32-byte key hash> = 34 bytes (matches draft).",
+    "base_output_bytes: 8 (value) + 1 (scriptPubKey length varint) = 9."
+  ]
+}

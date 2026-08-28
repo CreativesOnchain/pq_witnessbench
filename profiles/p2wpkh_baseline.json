@@ -1,0 +1,42 @@
+{
+  "schema_version": "1",
+  "profile_id": "p2wpkh_baseline",
+  "display_name": "P2WPKH Baseline (Schnorr / current Bitcoin)",
+  "description": "Models a standard P2WPKH spend using a 64-byte Schnorr signature and 32-byte x-only public key, representative of current Taproot key-path spends. Used as the baseline comparison for post-quantum proposals.",
+  "source": "Bitcoin Core transaction serialisation rules (BIP 141, BIP 340).",
+  "sig_scheme": "Schnorr (secp256k1)",
+  "security_level": "Classical only — NOT quantum-resistant",
+  "assumptions_are_draft": false,
+
+  "per_input": {
+    "sig_bytes": 64,
+    "pubkey_bytes": 32,
+    "witness_overhead_bytes": 4,
+    "base_input_bytes": 41
+  },
+
+  "per_output": {
+    "scriptpubkey_bytes": 34,
+    "base_output_bytes": 9
+  },
+
+  "tx_overhead": {
+    "version_bytes": 4,
+    "locktime_bytes": 4,
+    "input_count_varint_bytes": 1,
+    "output_count_varint_bytes": 1,
+    "segwit_marker_flag_bytes": 2
+  },
+
+  "weight_model": {
+    "non_witness_weight_factor": 4,
+    "witness_weight_factor": 1
+  },
+
+  "notes": [
+    "64-byte Schnorr sig (BIP 340 x-only key-path spend).",
+    "32-byte x-only pubkey in witness.",
+    "witness_overhead_bytes: 1 (item count) + 1 (sig len) + 1 (pubkey len) + 1 (witness item count) = 4.",
+    "This scheme is VULNERABLE to a sufficiently capable quantum computer via Shor's algorithm on secp256k1."
+  ]
+}
