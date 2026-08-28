@@ -92,11 +92,9 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Print a compact summary to stdout even when writing to files.",
     )
-    parser.add_argument(
-        "--version",
-        action="version",
-        version=f"%(prog)s {HARNESS_VERSION}",
-    )
+    
+    parser.add_argument( "--version",action="version", version=f"%(prog)s {HARNESS_VERSION}")
+
     return parser
 
 
