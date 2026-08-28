@@ -28,3 +28,5 @@ htmlcov/
 .pytest_cache/
 *.stripped
 *.stripped2
+# Local demo artifacts
+demo/
