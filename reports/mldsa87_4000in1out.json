@@ -16,7 +16,7 @@
     "witness_size_ratio": 72.31
   },
   "disclaimer": "EXPERIMENTAL. Not consensus validation. Not a cryptographic implementation. Results are profile-based and assumption-driven. No transaction represented here is claimed to be consensus-valid on Bitcoin.",
-  "generated_at": "2026-08-28T15:34:01.607381+00:00",
+  "generated_at": "2026-08-28T16:01:53.614057+00:00",
   "harness": "PQ-WitnessBench",
   "profile_notes": [
     "sig_bytes (4627) and pubkey_bytes (2592) are FIPS 204 normative for ML-DSA-87.",

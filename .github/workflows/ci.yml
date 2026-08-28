@@ -30,7 +30,7 @@ jobs:
             'test {} -eq 0 || (echo "ERROR: unexpected packages installed" && exit 1)'
 
       - name: Run unit tests
-        run: python3 -m unittest tests/test_calculations.py -v
+        run: python3 -m unittest discover -s tests -p "test_*.py" -v
 
       - name: Run example runner
         run: bash examples/run_all.sh

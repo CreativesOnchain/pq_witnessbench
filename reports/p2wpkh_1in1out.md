@@ -15,7 +15,7 @@
 | Signature Scheme | Schnorr (secp256k1) |
 | Profile SHA-256 | `1716967575c151ee…` |
 | Source | Bitcoin Core transaction serialisation rules (BIP 141, BIP 340). |
-| Generated | 2026-08-28T15:34:01.724532+00:00 |
+| Generated | 2026-08-28T16:01:53.730434+00:00 |
 | Harness Version | 0.1.0 |
 
 ---

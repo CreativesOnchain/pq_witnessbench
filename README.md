@@ -2,16 +2,6 @@
 
 > **PQ-WitnessBench v0.1 — Bitcoin-Shaped Post-Quantum Witness Resource-Cost Harness**
 
-## ⚠️ Important Disclaimers
-
-- **This is EXPERIMENTAL software.**
-- **This is NOT consensus validation.** No output represents or implies a consensus-valid Bitcoin transaction.
-- **This is NOT a cryptographic implementation.** No signatures are created or verified.
-- **This does NOT rank or recommend signature schemes.**
-- **Results are PROFILE-BASED and ASSUMPTION-DRIVEN.** Inputs come from public PQ proposal documents and NIST FIPS 204. Changing assumptions changes results. Authors are invited to correct assumptions publicly.
-
----
-
 ## What Is This?
 
 PQ-WitnessBench is a small, zero-dependency Python CLI that converts post-quantum (PQ) signature proposal assumptions into deterministic, Bitcoin-shaped resource-cost reports.
@@ -23,6 +13,16 @@ It answers questions like:
 - *How does this compare to a current P2WPKH Schnorr spend?*
 
 It does **not** implement any cryptography, patch Bitcoin Core, rank schemes, scan vulnerable coins, build wallets, or claim any transaction is consensus-valid.
+
+---
+
+## ⚠️ Important Disclaimers
+
+- **This is EXPERIMENTAL software.**
+- **This is NOT consensus validation.** No output represents or implies a consensus-valid Bitcoin transaction.
+- **This is NOT a cryptographic implementation.** No signatures are created or verified.
+- **This does NOT rank or recommend signature schemes.**
+- **Results are PROFILE-BASED and ASSUMPTION-DRIVEN.** Inputs come from public PQ proposal documents and NIST FIPS 204. Changing assumptions changes results. Authors are invited to correct assumptions publicly.
 
 ---
 
@@ -46,7 +46,7 @@ python3 pq_witnessbench.py \
 bash examples/run_all.sh
 
 # Run tests
-python3 -m unittest tests/test_calculations.py -v
+python3 -m unittest discover -s tests -p "test_*.py" -v
 ```
 
 **Requirements:** Python 3.8+. Zero external dependencies.
@@ -60,6 +60,37 @@ python3 -m unittest tests/test_calculations.py -v
 | `profiles/mldsa65_witness_v3.json` | ML-DSA-65 | NIST FIPS 204 + Witness v3 BIP draft |
 | `profiles/mldsa87_observed_payload.json` | ML-DSA-87 | NIST FIPS 204 + KVANTA5 stress-test data |
 | `profiles/p2wpkh_baseline.json` | Schnorr (P2WPKH) | BIP 141 / BIP 340 |
+
+---
+
+## Project Structure
+
+```text
+pq_witnessbench/
+├── __init__.py        # Public API exports
+├── __main__.py        # python -m entrypoint
+├── cli.py             # CLI argument parser and execution handler
+├── constants.py       # Bitcoin consensus/policy constants and versions
+├── exceptions.py      # Custom exception hierarchy
+├── models.py          # Structured dataclasses and type definitions
+├── profiles.py        # Profile loading, parsing, and schema validation
+├── calculator.py      # SegWit weight, size, fee, and capacity math
+├── comparison.py      # Relative baseline ratio calculations
+├── reports.py         # Full report JSON assembly
+├── renderer.py        # Markdown and terminal summary formatters
+└── io.py              # File read/write utilities
+
+profiles/
+├── mldsa65_witness_v3.json
+├── mldsa87_observed_payload.json
+└── p2wpkh_baseline.json
+
+tests/
+├── test_calculator.py
+├── test_profiles.py
+├── test_comparison.py
+└── test_renderer.py
+```
 
 ---
 
