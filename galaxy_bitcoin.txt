@@ -1,0 +1,89 @@
+﻿Project Details
+Project name
+PQ-WitnessBench: Reproducible Bitcoin Post-Quantum Witness Resource-Cost Harness
+One-sentence pitch
+PQ-WitnessBench is a small executable benchmark harness that helps Bitcoin post-quantum proposal authors and reviewers compare proposed PQ witness/signature designs under clear Bitcoin-shaped assumptions: size, weight, vbytes, fee impact, block capacity, and later validation/memory cost.
+Why this project matters
+Bitcoin post-quantum discussions are no longer only theoretical. Active proposals are already debating whether large post-quantum signatures and public keys can fit Bitcoin’s transaction, relay, block-weight, and validation-cost model. Galaxy’s Bitcoin Quantum Readiness Initiative explicitly funds work on quantum-resistant transaction proposals, post-quantum signature integration, wallet/custodian migration tooling, and formal review/audit support. 
+The immediate blocker is that current evidence is fragmented. One ML-DSA-65 witness-v3 draft gives concrete witness assumptions: a 3309-byte signature, 1952-byte public key, and an estimated ~1400 vB / ~5600 WU simple spend; the same draft says worst-case block-validation cost must be benchmarked before the proposal can be considered ready. Another post-quantum witness-data discussion raises broader accounting questions around bandwidth, storage, P2P relay, witness styles, and weight/cost treatment for large PQ data. 
+What the project will build
+A public CLI/repository that converts public PQ proposal assumptions into versioned benchmark profiles and produces deterministic JSON/Markdown reports.
+The first version will model:
+* ML-DSA-65 Witness v3 draft profile
+* ML-DSA-87 observed payload profile
+* P2WPKH baseline comparison profile
+The ML-DSA-87 profile is based on a public live-chain stress test that reported a 4,000-input consolidation transaction of 29,072,055 bytes, about 7,268 bytes/input, with ML-DSA-87 signature size 4627 bytes and public key size 2592 bytes. 
+What it will not do
+It will not implement cryptography, patch Bitcoin Core, rank signature schemes, recommend activation, scan vulnerable coins, build a wallet, or claim any transaction is Bitcoin-consensus-valid. It is decision infrastructure, not protocol advocacy.
+Intended users
+Active users would be post-quantum Bitcoin proposal authors, reviewers comparing PQ output/witness designs, wallet/signer researchers, and grant reviewers who need reproducible engineering evidence instead of one-off estimates.
+Budget direction
+After MVP validation, the grant-ready version should be scoped around $24,000–$30,000 for 6–8 weeks. Do not submit until at least one active author or reviewer publicly confirms that the harness would help answer current review questions.
+________________
+ Short MVP Build Plan
+MVP name
+PQ-WitnessBench v0.1 — Bitcoin-Shaped PQ Witness Size Harness
+MVP objective
+Build a tiny public prototype that proves the team can reproduce public post-quantum witness-size assumptions and present them in a clean, deterministic benchmark format.
+The MVP does not need cryptographic signing or verification. It only needs to model resource cost.
+MVP deliverables
+1. Simple CLI
+Build a Python CLI with no external dependencies:
+python3 pq_witnessbench.py \
+  --profile profiles/mldsa65_witness_v3.json \
+  --inputs 1 \
+  --outputs 1 \
+  --feerate 10 \
+  --json-out reports/mldsa65_1in1out.json \
+  --md-out reports/mldsa65_1in1out.md
+
+
+The CLI should output:
+* stripped bytes
+* witness bytes
+* serialized bytes
+* weight units
+* vbytes
+* fee estimate
+* per-input witness size
+* estimated max inputs under 400 kWU
+* estimated max inputs under 4 MWU
+* comparison to public claims
+2. Versioned profiles
+Create three JSON profiles:
+profiles/
+  mldsa65_witness_v3.json
+  mldsa87_observed_payload.json
+  p2wpkh_baseline.json
+
+
+The ML-DSA-65 profile should use the draft’s 3309-byte signature, 1952-byte public key, and 34-byte OP_3 <32-byte key hash> output model. The ML-DSA-87 profile should reproduce the observed ~7,268 bytes/input stress-test scale. 
+3. Example runner
+Add:
+examples/run_all.sh
+
+
+It should run all three profiles and generate reports into:
+reports/
+  mldsa65_1in1out.json
+  mldsa65_1in1out.md
+  mldsa87_4000in1out.json
+  mldsa87_4000in1out.md
+  p2wpkh_1in1out.json
+  p2wpkh_1in1out.md
+
+
+4. README
+The README must clearly say:
+* this is experimental;
+* this is not consensus validation;
+* this is not a cryptographic implementation;
+* this does not rank schemes;
+* results are profile-based and assumption-driven.
+MVP success test
+The MVP is successful if:
+1. A clean clone runs with one command.
+2. ML-DSA-65 output lands near ~1400 vB / ~5600 WU.
+3. ML-DSA-87 output reproduces the ~7,268 bytes/input scale.
+4. Reports are deterministic.
+5. The assumptions are clear enough for authors to correct publicly.

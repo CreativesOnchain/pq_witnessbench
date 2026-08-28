@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  test:
+    name: "Test (Python ${{ matrix.python-version }})"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.8", "3.10", "3.12"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Verify zero external dependencies
+        run: |
+          # The only allowed import is stdlib. pip freeze must be empty.
+          pip freeze | grep -v "^#" | wc -l | xargs -I {} bash -c \
+            'test {} -eq 0 || (echo "ERROR: unexpected packages installed" && exit 1)'
+
+      - name: Run unit tests
+        run: python3 -m unittest tests/test_calculations.py -v
+
+      - name: Run example runner
+        run: bash examples/run_all.sh
+
+      - name: Verify report determinism
+        run: |
+          # Run all profiles twice and diff the outputs (excluding the timestamp field).
+          bash examples/run_all.sh
+          # Strip the generated_at line before comparing so clock skew doesn't fail CI.
+          for f in reports/*.json; do
+            grep -v '"generated_at"' "$f" > "${f}.stripped"
+          done
+
+          bash examples/run_all.sh
+          for f in reports/*.json; do
+            grep -v '"generated_at"' "$f" > "${f}.stripped2"
+            diff "${f}.stripped" "${f}.stripped2" \
+              || (echo "FAIL: $f is not deterministic" && exit 1)
+          done
+          echo "All reports are deterministic."
+
+      - name: Check report files exist
+        run: |
+          for f in \
+            reports/mldsa65_1in1out.json \
+            reports/mldsa65_1in1out.md \
+            reports/mldsa87_4000in1out.json \
+            reports/mldsa87_4000in1out.md \
+            reports/p2wpkh_1in1out.json \
+            reports/p2wpkh_1in1out.md; do
+            test -f "$f" || (echo "Missing: $f" && exit 1)
+          done
+          echo "All expected report files present."

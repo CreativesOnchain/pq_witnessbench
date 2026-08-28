@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
 # examples/run_all.sh
 # -------------------
-# Run all three profiles and generate JSON + Markdown reports.
-# This script is the single-command reproducibility check for PQ-WitnessBench.
+# Run all three canonical profiles and write JSON + Markdown reports.
+#
+# This is the primary reproducibility check for PQ-WitnessBench.
+# Run it, commit the reports alongside the profiles, and reviewers
+# can verify them by re-running this script on a clean clone.
 #
 # Usage:
 #   bash examples/run_all.sh
@@ -17,63 +20,66 @@ HARNESS="${ROOT_DIR}/pq_witnessbench.py"
 PROFILES="${ROOT_DIR}/profiles"
 REPORTS="${ROOT_DIR}/reports"
 
+log() { printf '[run_all] %s\n' "$*"; }
+
 echo "========================================"
 echo "  PQ-WitnessBench — run_all.sh"
 echo "========================================"
-echo "Root:    ${ROOT_DIR}"
-echo "Reports: ${REPORTS}"
+log "Root    : ${ROOT_DIR}"
+log "Reports : ${REPORTS}"
 echo ""
 
 mkdir -p "${REPORTS}"
 
+# Helper — run one profile combination.
+# Usage: run_profile <label> <profile> <baseline> <inputs> <outputs> <feerate> <stem>
+run_profile() {
+  local label="$1" profile="$2" baseline="$3" \
+        inputs="$4" outputs="$5" feerate="$6" stem="$7"
+
+  log "${label}"
+
+  local extra_args=()
+  if [[ -n "${baseline}" ]]; then
+    extra_args+=("--baseline" "${baseline}")
+  fi
+
+  python3 "${HARNESS}" \
+    --profile  "${profile}" \
+    "${extra_args[@]}" \
+    --inputs   "${inputs}" \
+    --outputs  "${outputs}" \
+    --feerate  "${feerate}" \
+    --json-out "${REPORTS}/${stem}.json" \
+    --md-out   "${REPORTS}/${stem}.md"
+}
+
 # ─── 1. ML-DSA-65 Witness v3 — 1 input, 1 output ────────────────────────────
-echo "[1/4] ML-DSA-65 Witness v3 (1 in, 1 out)"
-python3 "${HARNESS}" \
-  --profile  "${PROFILES}/mldsa65_witness_v3.json" \
-  --baseline "${PROFILES}/p2wpkh_baseline.json" \
-  --inputs   1 \
-  --outputs  1 \
-  --feerate  10 \
-  --json-out "${REPORTS}/mldsa65_1in1out.json" \
-  --md-out   "${REPORTS}/mldsa65_1in1out.md" \
-  --pretty
+run_profile \
+  "[1/3] ML-DSA-65 Witness v3 (1 in, 1 out)" \
+  "${PROFILES}/mldsa65_witness_v3.json" \
+  "${PROFILES}/p2wpkh_baseline.json" \
+  1 1 10 \
+  "mldsa65_1in1out"
 
 # ─── 2. ML-DSA-87 Observed Payload — 4000 inputs, 1 output ──────────────────
-echo "[2/4] ML-DSA-87 Observed Payload (4000 in, 1 out — KVANTA5 stress-test scale)"
-python3 "${HARNESS}" \
-  --profile  "${PROFILES}/mldsa87_observed_payload.json" \
-  --baseline "${PROFILES}/p2wpkh_baseline.json" \
-  --inputs   4000 \
-  --outputs  1 \
-  --feerate  10 \
-  --json-out "${REPORTS}/mldsa87_4000in1out.json" \
-  --md-out   "${REPORTS}/mldsa87_4000in1out.md" \
-  --pretty
+run_profile \
+  "[2/3] ML-DSA-87 Observed Payload (4000 in, 1 out — KVANTA5 stress-test scale)" \
+  "${PROFILES}/mldsa87_observed_payload.json" \
+  "${PROFILES}/p2wpkh_baseline.json" \
+  4000 1 10 \
+  "mldsa87_4000in1out"
 
 # ─── 3. P2WPKH Baseline — 1 input, 1 output ─────────────────────────────────
-echo "[3/4] P2WPKH Baseline (1 in, 1 out)"
-python3 "${HARNESS}" \
-  --profile  "${PROFILES}/p2wpkh_baseline.json" \
-  --inputs   1 \
-  --outputs  1 \
-  --feerate  10 \
-  --json-out "${REPORTS}/p2wpkh_1in1out.json" \
-  --md-out   "${REPORTS}/p2wpkh_1in1out.md" \
-  --pretty
-
-# ─── 4. ML-DSA-65 — 1 input, 1 output, higher feerate ───────────────────────
-echo "[4/4] ML-DSA-65 Witness v3 (1 in, 1 out, 50 sat/vB feerate)"
-python3 "${HARNESS}" \
-  --profile  "${PROFILES}/mldsa65_witness_v3.json" \
-  --baseline "${PROFILES}/p2wpkh_baseline.json" \
-  --inputs   1 \
-  --outputs  1 \
-  --feerate  50 \
-  --json-out "${REPORTS}/mldsa65_1in1out_50svb.json" \
-  --md-out   "${REPORTS}/mldsa65_1in1out_50svb.md" \
-  --pretty
+run_profile \
+  "[3/3] P2WPKH Baseline (1 in, 1 out)" \
+  "${PROFILES}/p2wpkh_baseline.json" \
+  "" \
+  1 1 10 \
+  "p2wpkh_1in1out"
 
 echo ""
 echo "========================================"
-echo "  All reports written to: ${REPORTS}/"
+log "Done. Reports written to: ${REPORTS}/"
+ls -lh "${REPORTS}"/*.json "${REPORTS}"/*.md 2>/dev/null || true
 echo "========================================"
