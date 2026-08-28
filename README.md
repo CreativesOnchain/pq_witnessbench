@@ -30,8 +30,8 @@ It does **not** implement any cryptography, patch Bitcoin Core, rank schemes, sc
 
 ```bash
 # Clone
-git clone https://github.com/your-org/pq-witnessbench
-cd pq-witnessbench
+git clone https://github.com/CreativesOnchain/galaxy-bitcoin
+cd galaxy-bitcoin
 
 # Run a single profile (no install required)
 python3 pq_witnessbench.py \
